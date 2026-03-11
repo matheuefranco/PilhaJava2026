@@ -46,13 +46,15 @@ public class Pilha<T> {
 
      @Override
      public String toString(){
-        StringBuilder pilha = new StringBuilder("Topo\n");
+        StringBuilder pilha = new StringBuilder("*** Topo ***\n");
         for(int i = this.topo; i>=0; i--)
             pilha.append(this.elementos[i]+"\n");
 
         pilha.append("__________\n");
         return pilha.toString();
      }
+
+     
 
 
 }
