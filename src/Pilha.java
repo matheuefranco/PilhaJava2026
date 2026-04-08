@@ -1,4 +1,6 @@
-public class Pilha<T> {
+import java.util.Iterator;
+
+public class Pilha<T> implements Iterable<T>  {
     private int topo;
     private T[] elementos;
     
@@ -54,7 +56,25 @@ public class Pilha<T> {
         return pilha.toString();
      }
 
-     
+     @Override
+     public Iterator<T> iterator(){
+        return new PilhaIterator();
+     }
+
+     private class PilhaIterator implements Iterator<T> {
+        private int atual = topo;
+        public boolean hasNext() {
+        return atual >= 0;
+        }
+        public T next() {
+            T elementoRetorno = elementos[atual];
+            atual--;
+            return elementoRetorno;
+        }
+    }
+
+
+
 
 
 }

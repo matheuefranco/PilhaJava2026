@@ -16,21 +16,25 @@ public class App {
 	}
 
     public static void main(String[] args) throws Exception {
-        Pilha<String> minhaPilha = new Pilha<>(5);
+        Pilha<Processo> minhaPilha = new Pilha<>(5);
         int opcao = 0;
-        String elemento;
+        Processo elemento;
         do { 
             opcao = menu();
             switch(opcao){
                 case 1: System.out.println("Entre com uma string para inserir na pilha");
                         leia.nextLine();// limpar o buffer
-                        elemento = leia.nextLine();
+                        String descricao = leia.nextLine();
+                        System.out.println("Entre com o tempo");
+                        double tempo = leia.nextDouble();
+                        elemento = new Processo(descricao, tempo);
                         if( minhaPilha.push(elemento)) // ==true
                             System.out.println("Dado inserido!");
                         else
                             System.out.println("Pilha cheia - Stack Overflow");
                 break;
-                case 4: System.out.println(minhaPilha.toString());
+                case 4: for(Processo s: minhaPilha)
+                             System.out.println(s+"|");
                 break;
                 case 0: System.out.println("Saindo...");
                 break;
